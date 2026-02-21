@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>India Shop Digital</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins,sans-serif}
+body{background:#0b0f1a;color:white}
+
+/* NAV */
+nav{
+position:fixed;width:100%;padding:18px 8%;
+display:flex;justify-content:space-between;
+background:rgba(0,0,0,.45);backdrop-filter:blur(8px);z-index:1000
+}
+.logo{font-weight:700;font-size:22px;color:#4da6ff}
+nav a{color:white;margin-left:25px;text-decoration:none}
+nav a:hover{color:#4da6ff}
+
+/* HERO */
+.hero{
+height:100vh;
+display:flex;align-items:center;justify-content:center;
+flex-direction:column;text-align:center;padding:0 8%;
+background:
+linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.7)),
+url("https://images.unsplash.com/photo-1559028012-481c04fa702d?q=80&w=1600&auto=format&fit=crop") center/cover;
+}
+.hero h1{font-size:48px}
+.hero p{margin-top:10px;color:#cbd5e1}
+
+.btn{
+margin-top:25px;padding:14px 34px;border:none;border-radius:30px;
+background:linear-gradient(90deg,#4da6ff,#7afcff);
+font-weight:600;cursor:pointer
+}
+.btn:hover{transform:scale(1.05)}
+
+/* SECTION */
+.section{padding:90px 8%;text-align:center}
+.section h2{font-size:34px;margin-bottom:40px}
+
+/* CARDS */
+.cards{
+display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:30px
+}
+
+.card{
+background:#111827;border-radius:18px;overflow:hidden;
+transition:.4s;border:1px solid rgba(255,255,255,.06);
+cursor:pointer
+}
+.card img{width:100%;height:170px;object-fit:cover}
+.card div{padding:20px}
+.card:hover{transform:translateY(-8px);box-shadow:0 0 25px rgba(77,166,255,.35)}
+.card h3{color:#7afcff;margin-bottom:8px}
+
+/* CONTACT */
+.contact input,.contact textarea{
+width:100%;padding:14px;margin:10px 0;border-radius:10px;
+border:none;background:#111827;color:white
+}
+.contact button{width:100%}
+
+/* WHATSAPP */
+.whatsapp{
+position:fixed;bottom:20px;right:20px;
+background:#25D366;color:white;
+padding:14px 18px;border-radius:50px;
+font-weight:600;text-decoration:none;
+box-shadow:0 0 15px rgba(0,0,0,.4)
+}
+
+footer{text-align:center;padding:30px;background:#05070d;color:#94a3b8}
+</style>
+</head>
+
+<body>
+
+<nav>
+<div class="logo">India Shop Digital</div>
+<div>
+<a href="#">Home</a>
+<a href="#services">Services</a>
+<a href="#contact">Contact</a>
+</div>
+</nav>
+
+<section class="hero">
+<h1>Websites For Indian Shops</h1>
+<p>We create professional websites that bring customers to your business</p>
+<button class="btn" onclick="scrollContact()">Get Your Website</button>
+</section>
+
+<section class="section" id="services">
+<h2>Our Services</h2>
+
+<div class="cards">
+
+<div class="card" onclick="openService('Shop Websites','We build modern websites for local shops. Includes mobile design, contact form, and Google presence.')">
+<img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=1600&auto=format&fit=crop">
+<div>
+<h3>Shop Websites</h3>
+<p>Modern websites for local stores & businesses.</p>
+</div>
+</div>
+
+<div class="card" onclick="openService('E-Commerce Setup','Full online store with product catalog, payments, and delivery integration for your business.')">
+<img src="https://images.unsplash.com/photo-1556745757-8d76bdb6984b?q=80&w=1600&auto=format&fit=crop">
+<div>
+<h3>E-Commerce Setup</h3>
+<p>Sell online with payment & delivery system.</p>
+</div>
+</div>
+
+<div class="card" onclick="openService('Website Support','We maintain, update, secure and improve your website continuously for smooth performance.')">
+<img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?q=80&w=1600&auto=format&fit=crop">
+<div>
+<h3>Website Support</h3>
+<p>Maintenance, updates and security.</p>
+</div>
+</div>
+
+</div>
+</section>
+
+<section class="section contact" id="contact">
+<h2>Contact Us</h2>
+<input placeholder="Your Name">
+<input placeholder="Phone / WhatsApp">
+<textarea rows="4" placeholder="Tell us about your shop"></textarea>
+<button class="btn">Send Request</button>
+</section>
+
+<a class="whatsapp" href="https://wa.me/91YOURNUMBER" target="_blank">WhatsApp</a>
+
+<footer>
+© 2026 India Shop Digital • Trusted website service for Indian shops
+</footer>
+
+<script>
+function scrollContact(){
+document.getElementById('contact').scrollIntoView({behavior:'smooth'});
+}
+
+function openService(title,desc){
+let win=window.open("","_blank");
+win.document.write(`
+<title>${title} - India Shop Digital</title>
+<style>
+body{font-family:Poppins,sans-serif;background:#0b0f1a;color:white;padding:60px;text-align:center}
+h1{color:#7afcff}
+p{max-width:600px;margin:auto;font-size:18px;color:#cbd5e1}
+</style>
+<h1>${title}</h1>
+<p>${desc}</p>
+<br><br>
+<p><b>Contact India Shop Digital on WhatsApp to start your project.</b></p>
+`);
+}
+</script>
+
+</body>
+</html>
